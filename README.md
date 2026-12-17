@@ -23,7 +23,7 @@ Starter Android app (Kotlin + Jetpack Compose + OpenStreetMap) to visualize 26â€
 - Localization strings in Italian, English, Spanish
 - Credits section that mentions public data sources, including `hf.dxview.org`
 - Firebase project linked (`hf-ewap-app`) with Android app `com.hfewap.app`
-- `google-services.json` added in `app/`
+- `google-services.json` must stay local in `app/` (not committed)
 - Release signing configured via local `keystore.properties` + upload keystore
 - Gradle Wrapper generated (`gradlew`, `gradlew.bat`)
 
@@ -57,3 +57,19 @@ From the project folder:
 Output:
 
 `app\build\outputs\bundle\release\app-release.aab`
+
+## Firebase local setup (required)
+
+1. Login with Firebase CLI:
+
+```powershell
+firebase login
+```
+
+2. Download config for Android app `com.hfewap.app`:
+
+```powershell
+firebase apps:sdkconfig ANDROID <APP_ID> --project hf-ewap-app | Out-File -Encoding utf8 app\google-services.json
+```
+
+`app\google-services.json` is intentionally ignored by git.

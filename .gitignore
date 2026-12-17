@@ -7,6 +7,7 @@ build/
 local.properties
 keystore.properties
 keystore/
+app/google-services.json
 
 # Android Studio / IntelliJ
 .idea/
