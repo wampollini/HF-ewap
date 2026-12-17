@@ -1,6 +1,17 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    id("com.google.gms.google-services")
+}
+
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+val keystoreProperties = Properties().apply {
+    if (!keystorePropertiesFile.exists()) {
+        throw GradleException("Missing keystore.properties for release signing.")
+    }
+    keystorePropertiesFile.inputStream().use { this.load(it) }
 }
 
 android {
@@ -17,9 +28,28 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        create("release") {
+            val storeFilePath = keystoreProperties.getProperty("STORE_FILE")
+                ?: throw GradleException("STORE_FILE missing in keystore.properties")
+            val storePasswordValue = keystoreProperties.getProperty("STORE_PASSWORD")
+                ?: throw GradleException("STORE_PASSWORD missing in keystore.properties")
+            val keyAliasValue = keystoreProperties.getProperty("KEY_ALIAS")
+                ?: throw GradleException("KEY_ALIAS missing in keystore.properties")
+            val keyPasswordValue = keystoreProperties.getProperty("KEY_PASSWORD")
+                ?: throw GradleException("KEY_PASSWORD missing in keystore.properties")
+
+            storeFile = rootProject.file(storeFilePath)
+            storePassword = storePasswordValue
+            keyAlias = keyAliasValue
+            keyPassword = keyPasswordValue
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -49,6 +79,7 @@ android {
 
 dependencies {
     val composeBom = platform("androidx.compose:compose-bom:2024.06.00")
+    val firebaseBom = platform("com.google.firebase:firebase-bom:33.7.0")
 
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.0")
@@ -67,6 +98,8 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("org.jsoup:jsoup:1.18.1")
+    implementation(firebaseBom)
+    implementation("com.google.firebase:firebase-analytics-ktx")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")

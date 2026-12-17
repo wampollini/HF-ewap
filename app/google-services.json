@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "631781215273",
+    "project_id": "hf-ewap-app",
+    "storage_bucket": "hf-ewap-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:631781215273:android:d22df02b3321c8819e2038",
+        "android_client_info": {
+          "package_name": "com.hfewap.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDrkD08Elrgbxwl9uq0ejcVqRbA7LgHwoI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

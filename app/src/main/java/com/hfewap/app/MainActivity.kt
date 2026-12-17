@@ -11,12 +11,13 @@ import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.widget.TextView
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,7 +34,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -86,7 +86,7 @@ private const val DEFAULT_LAT = 41.9028
 private const val DEFAULT_LON = 12.4964
 private const val LIVE_REFRESH_INTERVAL_MS = 180_000L
 
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
     private val repository = PropagationRepository()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -243,12 +243,6 @@ private fun PropagationHomeScreen(repository: PropagationRepository) {
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 item {
-                    Text(
-                        text = stringResource(id = R.string.intro_message),
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                }
-                item {
                     DataSourceCard(
                         dataStatus = stringResource(id = dataStatusKey),
                         selectedBandLabel = "${band.mhz} MHz",
@@ -333,6 +327,7 @@ private fun PropagationHomeScreen(repository: PropagationRepository) {
                     } else {
                         AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(langTag))
                     }
+                    (context as? AppCompatActivity)?.recreate()
                 }
             )
         }
@@ -372,10 +367,17 @@ private fun SettingsDialog(
                         FilledTonalButton(onClick = onRequestLocationPermission) {
                             Text(text = stringResource(id = R.string.request_permission))
                         }
-                        OutlinedButton(onClick = onOpenAppSettings) {
-                            Text(text = stringResource(id = R.string.open_app_settings))
-                        }
                     }
+                    Text(
+                        text = stringResource(id = R.string.open_app_settings),
+                        color = MaterialTheme.colorScheme.primary,
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.clickable { onOpenAppSettings() }
+                    )
+                    Text(
+                        text = stringResource(id = R.string.open_app_settings_hint),
+                        style = MaterialTheme.typography.bodySmall
+                    )
                 }
 
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -968,7 +970,13 @@ private fun haversineKm(lat1: Double, lon1: Double, lat2: Double, lon2: Double):
 private fun currentLanguageTag(): String {
     val tags = AppCompatDelegate.getApplicationLocales().toLanguageTags()
     if (tags.isBlank()) return "system"
-    return tags.split(',').first().lowercase()
+    val first = tags.split(',').first().lowercase()
+    return when {
+        first.startsWith("it") -> "it"
+        first.startsWith("en") -> "en"
+        first.startsWith("es") -> "es"
+        else -> "system"
+    }
 }
 
 private fun openAppSettings(context: Context) {

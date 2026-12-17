@@ -14,6 +14,7 @@
     <string name="permission_status_denied">Permesso posizione: negato.</string>
     <string name="request_permission">Richiedi permesso</string>
     <string name="open_app_settings">Apri impostazioni app</string>
+    <string name="open_app_settings_hint">Usa questo link se Android ha negato il permesso in modo permanente.</string>
     <string name="language_system">Sistema</string>
     <string name="language_it">Italiano</string>
     <string name="language_en">English</string>

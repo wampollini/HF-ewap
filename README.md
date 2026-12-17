@@ -22,15 +22,17 @@ Starter Android app (Kotlin + Jetpack Compose + OpenStreetMap) to visualize 26�
 - Settings modal includes permission controls and manual language selection (IT/EN/ES/system)
 - Localization strings in Italian, English, Spanish
 - Credits section that mentions public data sources, including `hf.dxview.org`
+- Firebase project linked (`hf-ewap-app`) with Android app `com.hfewap.app`
+- `google-services.json` added in `app/`
+- Release signing configured via local `keystore.properties` + upload keystore
 - Gradle Wrapper generated (`gradlew`, `gradlew.bat`)
 
 ## Next suggested steps
 
-1. Tune live parser selectors against latest `hf.dxview.org` page structure
-2. Connect `PropagationRepository.getLiveSamples()` to UI refresh flow
-3. Add periodic refresh and caching
-4. Add legend/colors for propagation quality (good/medium/poor)
-5. Add beginner-friendly “why conditions are good/bad” rules
+1. Enable Firebase Analytics dashboard checks from first real sessions
+2. Optionally add Crashlytics for beta/internal testing diagnostics
+3. Tune live parser selectors against latest `hf.dxview.org` page structure
+4. Add beginner-friendly “why conditions are good/bad” rules
 
 ## Open in Android Studio
 
@@ -45,3 +47,13 @@ From the project folder:
 ```powershell
 .\gradlew.bat assembleDebug
 ```
+
+## Generate Play Internal Test AAB
+
+```powershell
+.\gradlew.bat bundleRelease
+```
+
+Output:
+
+`app\build\outputs\bundle\release\app-release.aab`
